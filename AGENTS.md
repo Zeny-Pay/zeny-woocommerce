@@ -82,6 +82,33 @@ languages/             zeny.pot and the Indonesian translation
   strings run `bin/i18n`, translate the new entries in `zeny-id_ID.po`, and
   run `bin/i18n` again to compile the `.mo`.
 
+## Related repositories
+
+The plugin follows the Merchant API defined in the monorepo
+([Zeny-Pay/zeny-monorepo](https://github.com/Zeny-Pay/zeny-monorepo)) and
+published with the Node SDK
+([Zeny-Pay/zeny-node](https://github.com/Zeny-Pay/zeny-node),
+`openapi/merchant.v1.json`); it keeps no copy, so a contract change is read
+and applied by hand. What it relies on:
+
+- the payment-link and payment routes and fields, the link statuses and the
+  `payment.paid` event (`src/Infrastructure/ZenyApi.php`,
+  `src/WooCommerce/WebhookController.php`, `src/Domain/PaymentCheck.php`);
+- webhook signing, from the monorepo's
+  `apps/backend/internal/domain/notify/request.go`; the golden vector in
+  `tests/Unit/Domain/WebhookVerifierTest.php` comes from its `TestSign`;
+- the error codes it acts on (`idempotency_key_in_progress`,
+  `payment_link_has_payments`) and `Retry-After`, which the monorepo keeps at
+  most 5 s on the merchant API, the cap checkout uses.
+
+A monorepo PR that changes any of these opens the follow-up PR here in the
+same task, or says why none is needed, under its "Related repositories"
+section (the monorepo's PROC-003 standard,
+[`docs/standards/general/related-repos.md`](https://github.com/Zeny-Pay/zeny-monorepo/blob/main/docs/standards/general/related-repos.md),
+checked by its PR evidence workflow). The monorepo's merchant guide
+(`apps/docs/content/<lang>/woocommerce.md`) follows this plugin. Merges and
+releases stay with the maintainer.
+
 ## Releases
 
 Bump the version in the plugin header, `ZENY_WC_VERSION`, `readme.txt`

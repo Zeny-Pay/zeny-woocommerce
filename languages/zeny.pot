@@ -2,7 +2,7 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: Zeny for WooCommerce 1.0.0\n"
+"Project-Id-Version: Zeny for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://usezeny.com\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,7 +44,7 @@ msgstr ""
 #. translators: %s: store currency code.
 #: src/WooCommerce/AdminNotices.php:52
 #, php-format
-msgid "The store currency is %s, but Zeny takes Indonesian rupiah (IDR) only, so Zeny is hidden at checkout. Set the currency under WooCommerce > Settings > General."
+msgid "The store currency is %s, but Zeny takes IDR, USD, MYR and SGD only, so Zeny is hidden at checkout. Set the currency under WooCommerce > Settings > General."
 msgstr ""
 
 #: src/WooCommerce/AdminNotices.php:56
@@ -104,7 +104,7 @@ msgid "Zeny could not cancel payment link %s. It stops taking payments when it e
 msgstr ""
 
 #: src/WooCommerce/LinkCheckout.php:107
-msgid "Zeny takes payments in Indonesian rupiah (IDR) only."
+msgid "Zeny takes payments in IDR, USD, MYR and SGD only."
 msgstr ""
 
 #: src/WooCommerce/LinkCheckout.php:110
@@ -140,22 +140,28 @@ msgid "Order #%1$s – %2$s"
 msgstr ""
 
 #. translators: 1: error code, 2: request id.
-#: src/WooCommerce/LinkCheckout.php:390
+#: src/WooCommerce/LinkCheckout.php:391
 #, php-format
 msgid "Zeny request failed while starting the payment: %1$s (request %2$s)."
 msgstr ""
 
-#. translators: %s: reference to quote to support.
+#. translators: %s: order currency code.
 #: src/WooCommerce/LinkCheckout.php:395
+#, php-format
+msgid "An order in %s can only be paid by card. Check that cards are active for your business in the Zeny dashboard."
+msgstr ""
+
+#. translators: %s: reference to quote to support.
+#: src/WooCommerce/LinkCheckout.php:400
 #, php-format
 msgid "We could not start the Zeny payment. Please try again. If it keeps failing, contact us and quote reference %s."
 msgstr ""
 
-#: src/WooCommerce/LinkCheckout.php:404
+#: src/WooCommerce/LinkCheckout.php:409
 msgid "Production"
 msgstr ""
 
-#: src/WooCommerce/LinkCheckout.php:404
+#: src/WooCommerce/LinkCheckout.php:409
 msgid "Sandbox"
 msgstr ""
 
@@ -180,7 +186,7 @@ msgstr ""
 #. translators: %s: payment id.
 #: src/WooCommerce/OrderCompleter.php:161
 #, php-format
-msgid "Zeny payment %s does not match the order total in IDR."
+msgid "Zeny payment %s does not match the order total."
 msgstr ""
 
 #. translators: %s: payment id.
@@ -319,7 +325,7 @@ msgid "Title"
 msgstr ""
 
 #: src/WooCommerce/Settings.php:148
-msgid "The payment method name shoppers see at checkout."
+msgid "The payment method name shoppers see at checkout. A store in USD, MYR or SGD is paid by card only, so name the card here."
 msgstr ""
 
 #: src/WooCommerce/Settings.php:149
@@ -367,7 +373,7 @@ msgid "Payment methods"
 msgstr ""
 
 #: src/WooCommerce/Settings.php:183
-msgid "Instrument codes to offer, separated by commas, such as QRIS, BCA, GOPAY. Leave empty to offer every method."
+msgid "Instrument codes to offer, separated by commas, such as QRIS, BCA, GOPAY. Leave empty to offer every method. Used for orders in IDR; an order in USD, MYR or SGD is paid by card."
 msgstr ""
 
 #: src/WooCommerce/Settings.php:188

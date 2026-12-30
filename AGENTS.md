@@ -51,7 +51,7 @@ languages/             zeny.pot and the Indonesian translation
 
 - **Never mark an order paid without a verified signal**: a webhook whose
   signature checks out, or a payment read from the API. The payment must name
-  one of the order's links, carry the order total in IDR, be `paid` and match
+  one of the order's links, carry the order total (`amountReceived` for IDR, `latestAttempt.charge` for USD, MYR and SGD, whose `amountReceived` is only a rupiah value), be `paid` and match
   the key's mode. Anything else puts the order on hold with a note.
 - **No money moves twice, and no link is lost.** Every POST carries an
   `Idempotency-Key` that is reused on every retry. The checkout key is

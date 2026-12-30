@@ -145,7 +145,7 @@ final class Settings {
 			'title'                 => array(
 				'title'       => __( 'Title', 'zeny' ),
 				'type'        => 'text',
-				'description' => __( 'The payment method name shoppers see at checkout.', 'zeny' ),
+				'description' => __( 'The payment method name shoppers see at checkout. A store in USD, MYR or SGD is paid by card only, so name the card here.', 'zeny' ),
 				'default'     => __( 'QRIS, virtual account or e-wallet', 'zeny' ),
 				'desc_tip'    => true,
 			),
@@ -180,7 +180,7 @@ final class Settings {
 			'instruments'           => array(
 				'title'       => __( 'Payment methods', 'zeny' ),
 				'type'        => 'text',
-				'description' => __( 'Instrument codes to offer, separated by commas, such as QRIS, BCA, GOPAY. Leave empty to offer every method.', 'zeny' ),
+				'description' => __( 'Instrument codes to offer, separated by commas, such as QRIS, BCA, GOPAY. Leave empty to offer every method. Used for orders in IDR; an order in USD, MYR or SGD is paid by card.', 'zeny' ),
 				'default'     => '',
 				'placeholder' => 'QRIS, BCA, GOPAY',
 			),

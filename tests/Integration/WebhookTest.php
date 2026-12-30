@@ -202,6 +202,24 @@ final class WebhookTest extends IntegrationTestCase {
 		);
 	}
 
+	// A USD payment's own amounts are its rupiah value; the card was charged the order total.
+	public function test_usd_order_is_paid_on_the_card_charge(): void {
+		update_option( 'woocommerce_currency', 'USD' );
+		foreach ( array( '42.99' => 'processing', '42.98' => 'on-hold' ) as $charged => $status ) {
+			$order = $this->order( '42.99' );
+			$this->gateway()->process_payment( $order->get_id() );
+			$order   = $this->reload( $order );
+			$payment = array(
+				'id'             => 'pay_' . $status,
+				'amount'         => array( 'value' => '700000.00', 'currency' => 'IDR' ),
+				'amountReceived' => array( 'value' => '700000.00', 'currency' => 'IDR' ),
+				'latestAttempt'  => array( 'charge' => array( 'value' => $charged, 'currency' => 'USD' ) ),
+			);
+			$this->assertSame( 200, $this->deliver( $this->paidEvent( $order, $payment, 'evt_' . $status ) )->get_status() );
+			$this->assertSame( $status, $this->reload( $order )->get_status() );
+		}
+	}
+
 	// The order keeps every link it had: a late payment through a replaced link still finds it.
 	public function test_payment_through_a_replaced_link_reaches_the_order(): void {
 		$order = $this->orderWithLink();

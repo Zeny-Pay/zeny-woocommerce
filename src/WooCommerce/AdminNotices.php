@@ -45,11 +45,11 @@ final class AdminNotices {
 	private static function problems( Settings $settings ): array {
 		$problems = array();
 		$currency = get_woocommerce_currency();
-		if ( Money::IDR !== $currency ) {
+		if ( ! Money::supports( $currency ) ) {
 			$problems[] = array(
 				'error',
 				/* translators: %s: store currency code. */
-				sprintf( __( 'The store currency is %s, but Zeny takes Indonesian rupiah (IDR) only, so Zeny is hidden at checkout. Set the currency under WooCommerce > Settings > General.', 'zeny' ), $currency ),
+				sprintf( __( 'The store currency is %s, but Zeny takes IDR, USD, MYR and SGD only, so Zeny is hidden at checkout. Set the currency under WooCommerce > Settings > General.', 'zeny' ), $currency ),
 			);
 		}
 		if ( null === $settings->apiKey() ) {

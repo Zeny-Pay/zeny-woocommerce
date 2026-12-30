@@ -26,6 +26,34 @@ final class PaymentCheckTest extends TestCase {
 	}
 
 	/**
+	 * @dataProvider foreignCharges
+	 *
+	 * @param mixed $attempt latestAttempt of a payment worth rupiah.
+	 */
+	public function test_a_foreign_order_is_matched_on_what_the_card_was_charged( $attempt, ?string $problem ): void {
+		$payment = array(
+			'status'         => 'paid',
+			'paymentLink'    => 'pl_1',
+			'amountReceived' => array( 'value' => '700000.00', 'currency' => 'IDR' ),
+			'latestAttempt'  => $attempt,
+		);
+		$this->assertSame( $problem, PaymentCheck::problem( $payment, 'test', array( 'pl_1' ), Money::of( '42.99', 'USD' ), 'test' ) );
+	}
+
+	/**
+	 * @return array<string, array{mixed, string|null}>
+	 */
+	public function foreignCharges(): array {
+		return array(
+			'exact'          => array( array( 'charge' => array( 'value' => '42.99', 'currency' => 'USD' ) ), null ),
+			'less'           => array( array( 'charge' => array( 'value' => '42.98', 'currency' => 'USD' ) ), PaymentCheck::AMOUNT_MISMATCH ),
+			'other currency' => array( array( 'charge' => array( 'value' => '42.99', 'currency' => 'SGD' ) ), PaymentCheck::AMOUNT_MISMATCH ),
+			'no charge'      => array( array(), PaymentCheck::AMOUNT_MISMATCH ),
+			'no attempt'     => array( null, PaymentCheck::AMOUNT_MISMATCH ),
+		);
+	}
+
+	/**
 	 * @dataProvider mismatches
 	 *
 	 * @param array<string, mixed> $override Payment field overrides, or the event mode under "_mode".

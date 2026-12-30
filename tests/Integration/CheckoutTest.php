@@ -471,19 +471,44 @@ final class CheckoutTest extends IntegrationTestCase {
 	}
 
 	// Review focus 5: wrong currency hides the gateway and tells the admin.
-	public function test_non_idr_store_hides_the_gateway_and_tells_the_admin(): void {
-		update_option( 'woocommerce_currency', 'USD' );
+	public function test_unsupported_currency_hides_the_gateway_and_tells_the_admin(): void {
+		update_option( 'woocommerce_currency', 'EUR' );
 		$this->assertFalse( $this->gateway()->is_available() );
-		$this->assertStringContainsString( 'IDR', $this->adminNotices() );
+		$this->assertStringContainsString( 'EUR', $this->adminNotices() );
 	}
 
-	public function test_non_idr_order_is_refused_without_calling_zeny(): void {
+	public function test_unsupported_currency_order_is_refused_without_calling_zeny(): void {
 		$order = $this->order();
-		$order->set_currency( 'USD' );
+		$order->set_currency( 'EUR' );
 		$order->save();
 		$result = $this->gateway()->process_payment( $order->get_id() );
 		$this->assertSame( 'failure', $result['result'] );
 		$this->assertSame( array(), StubZeny::requests() );
+	}
+
+	public function test_usd_store_sends_a_usd_link_without_the_idr_instruments(): void {
+		update_option( 'woocommerce_currency', 'USD' );
+		$this->configure( array( 'instruments' => 'QRIS, BCA' ) );
+		$this->assertTrue( $this->gateway()->is_available() );
+		$this->assertStringNotContainsString( 'USD', $this->adminNotices() );
+
+		$order = $this->order( '42.99' );
+		$first = $this->gateway()->process_payment( $order->get_id() );
+		$this->assertSame( 'success', $first['result'] );
+		$body = StubZeny::creates()[0]['body'];
+		$this->assertSame( array( 'value' => '42.99', 'currency' => 'USD' ), $body['amount'] );
+		$this->assertArrayNotHasKey( 'instruments', $body );
+
+		$this->assertSame( $first['redirect'], $this->gateway()->process_payment( $order->get_id() )['redirect'] );
+		$this->assertCount( 1, StubZeny::creates() );
+	}
+
+	public function test_a_refused_currency_tells_the_admin_to_check_cards(): void {
+		update_option( 'woocommerce_currency', 'USD' );
+		StubZeny::failNext( 'POST', '/payment-links', 400, 1, false, 'currency_not_supported' );
+		$order = $this->order( '42.99' );
+		$this->assertSame( 'failure', $this->gateway()->process_payment( $order->get_id() )['result'] );
+		$this->assertNoteContains( $this->reload( $order ), 'paid by card' );
 	}
 
 	// Review focus 5: a missing or malformed key hides the gateway and tells the admin.
@@ -502,7 +527,7 @@ final class CheckoutTest extends IntegrationTestCase {
 				'api_key' => '',
 			)
 		);
-		update_option( 'woocommerce_currency', 'USD' );
+		update_option( 'woocommerce_currency', 'EUR' );
 		$this->assertSame( '', $this->adminNotices() );
 	}
 

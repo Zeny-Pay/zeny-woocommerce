@@ -54,12 +54,12 @@ final class Gateway extends WC_Payment_Gateway {
 
 	/**
 	 * Available only when turned on, with a valid secret key, in a store that
-	 * sells in IDR (the only currency payment links take).
+	 * sells in a currency payment links can be priced in.
 	 */
 	public function is_available() {
 		return parent::is_available()
 			&& null !== ( new Settings( $this->settings ) )->apiKey()
-			&& Money::IDR === get_woocommerce_currency();
+			&& Money::supports( get_woocommerce_currency() );
 	}
 
 	/**

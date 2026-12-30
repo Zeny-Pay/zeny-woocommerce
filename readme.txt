@@ -4,7 +4,7 @@ Tags: payments, qris, indonesia, woocommerce, payment gateway
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: Proprietary
 
 Take payments through Zeny payment links. Shoppers choose QRIS, a virtual account or an e-wallet on the Zeny payment page.
@@ -18,7 +18,7 @@ At checkout the shopper is sent to a Zeny payment page for the order and chooses
 * Sandbox and Production, picked by the secret key.
 * Indonesian translation included.
 
-The store must sell in Indonesian rupiah (IDR).
+The store must sell in IDR, USD, MYR or SGD. Orders in USD, MYR and SGD are paid by card only, so cards must be active in the Zeny dashboard.
 
 == Installation ==
 
@@ -36,13 +36,16 @@ No. Refund from the Zeny dashboard, then mark the order refunded in WooCommerce.
 
 = Why is Zeny missing at checkout? =
 
-The store currency is not IDR, the gateway is off, or there is no valid secret key. An admin notice says which.
+The store currency is not IDR, USD, MYR or SGD, the gateway is off, or there is no valid secret key. An admin notice says which.
 
 = The webhook did not arrive. =
 
 Open the order, enter the Zeny payment id (pay_...) in the Zeny box and click Confirm payment.
 
 == Changelog ==
+
+= 1.1.0 =
+* Stores can sell in USD, MYR and SGD, paid by card.
 
 = 1.0.0 =
 * First release: payment-link checkout, webhook order completion, manual confirmation, link cancel on order cancel, Indonesian translation.

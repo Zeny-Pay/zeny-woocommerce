@@ -15,7 +15,7 @@ concurrency:
 jobs:
   lint:
     name: PHPCS + PHPStan
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +23,7 @@ jobs:
 
   unit:
     name: PHPUnit (PHP ${{ matrix.php }})
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -35,7 +35,7 @@ jobs:
 
   integration:
     name: Integration (latest WordPress + WooCommerce, ${{ matrix.store }} orders)
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -50,7 +50,7 @@ jobs:
 
   package:
     name: Release zip contents
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

@@ -6,7 +6,7 @@ virtual account or an e-wallet there. The order is marked paid when Zeny
 confirms the payment with a signed webhook.
 
 Requirements: PHP 7.4 or later, WordPress 6.3 or later, WooCommerce 8.0 or
-later, and a store that sells in Indonesian rupiah (IDR). Works with the
+later, and a store that sells in IDR, USD, MYR or SGD. Works with the
 classic checkout and the Checkout block, and with both order storage modes
 (HPOS and posts).
 
@@ -27,7 +27,7 @@ classic checkout and the Checkout block, and with both order storage modes
 | Secret API key         | From the Zeny dashboard. `sk_test_…` uses Sandbox, `sk_live_…` uses Production.                    |
 | Webhook secret         | The `whsec_…` secret of the webhook endpoint (see below).                                          |
 | Link lifetime          | Minutes a shopper has to pay, 15 to 10080 (7 days). Default 60.                                    |
-| Payment methods        | Instrument codes to offer, such as `QRIS, BCA, GOPAY`. Empty offers every method.                  |
+| Payment methods        | Instrument codes to offer, such as `QRIS, BCA, GOPAY`. Empty offers every method. IDR orders only. |
 | Required payer details | Name, email or phone the shopper must enter on the Zeny page.                                      |
 | Debug log              | Writes API calls and webhooks to **WooCommerce > Status > Logs** (`zeny`). Secrets are never logged. |
 
@@ -56,9 +56,9 @@ orders to be marked paid on their own.
 2. The shopper pays on the Zeny page and returns to the order-received page,
    which shows "We are confirming your payment" until the order is paid.
 3. Zeny sends `payment.paid`. The plugin checks the signature, that the
-   payment went through the order's link, that it collected the order total in
-   IDR, and that it comes from the same environment as the key. Then the order
-   is marked paid. Anything else puts the order **on hold** with a note.
+   payment went through the order's link, that the shopper was charged exactly
+   the order total, and that it comes from the same environment as the key. Then
+   the order is marked paid. Anything else puts the order **on hold** with a note.
 
 When WooCommerce cancels an unpaid order, its payment link is canceled too.
 WooCommerce's hold-stock timeout does not cancel an order while its link is
@@ -68,6 +68,15 @@ cancelled on a later pass after that.
 If a webhook never arrives, open the order, enter the Zeny payment id
 (`pay_…`) in the **Zeny** box and click **Confirm payment**. The plugin reads
 the payment from Zeny and applies the same checks.
+
+## Selling in USD, MYR or SGD
+
+- The shopper pays by card only, so cards must be active for your business in
+  the Zeny dashboard. The card is charged exactly the order total.
+- Your Zeny balance is credited in rupiah. The cost of converting the money is
+  yours, and the credit can be less if the rate falls before it is released.
+- The **Payment methods** setting is not used for these orders. Change
+  **Title**, which names QRIS, virtual account and e-wallet by default.
 
 ## Testing in Sandbox
 
@@ -81,8 +90,9 @@ an order while a live key is saved.
 **Can I refund from WooCommerce?** No. The Zeny API has no refund route yet.
 Refund from the Zeny dashboard, then mark the order refunded in WooCommerce.
 
-**Why is Zeny missing at checkout?** The store currency is not IDR, the
-gateway is off, or there is no valid secret key. An admin notice says which.
+**Why is Zeny missing at checkout?** The store currency is not IDR,
+USD, MYR or SGD, the gateway is off, or there is no valid secret key. An admin
+notice says which.
 
 **A shopper paid twice for one order.** The order is paid once and gets a note
 naming the second payment. Refund it from the Zeny dashboard.
@@ -92,7 +102,7 @@ with a note, because money was taken. Complete it or refund the payment.
 
 ## Limits
 
-- IDR only.
+- IDR, USD, MYR and SGD only.
 - No refunds, subscriptions or pre-orders.
 - One payment link per checkout attempt; a link takes one payment.
 

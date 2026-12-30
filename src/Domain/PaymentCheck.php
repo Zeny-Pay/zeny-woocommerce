@@ -10,7 +10,7 @@ namespace Zeny\WooCommerce\Domain;
 /**
  * Decides whether a payment pays an order. It must come from the key's
  * environment, be paid through the order's own link, and have collected
- * exactly the order total in IDR. Anything else is a problem for a person to
+ * exactly the order total, in the order's currency. Anything else is a problem for a person to
  * look at, never a paid order.
  */
 final class PaymentCheck {
@@ -40,11 +40,28 @@ final class PaymentCheck {
 		if ( 'paid' !== ( $payment['status'] ?? null ) ) {
 			return self::NOT_PAID;
 		}
-		// amountReceived is what was collected; amount is only what was asked.
-		$received = Money::fromApi( $payment['amountReceived'] ?? null );
+		$received = Money::fromApi( self::collected( $payment, $order_total->currency() ) );
 		if ( null === $received || ! $received->equals( $order_total ) ) {
 			return self::AMOUNT_MISMATCH;
 		}
 		return null;
+	}
+
+	/**
+	 * What the shopper paid, as the API's Money. A payment is always worth
+	 * rupiah: when the order is in another currency, amountReceived is only its
+	 * value at that day's rate, and the card was charged latestAttempt.charge.
+	 *
+	 * @param array<mixed> $payment  Payment object from the API.
+	 * @param string       $currency Order currency.
+	 * @return mixed
+	 */
+	private static function collected( array $payment, string $currency ) {
+		if ( Money::IDR === $currency ) {
+			// amountReceived is what was collected; amount is only what was asked.
+			return $payment['amountReceived'] ?? null;
+		}
+		$attempt = $payment['latestAttempt'] ?? null;
+		return is_array( $attempt ) ? ( $attempt['charge'] ?? null ) : null;
 	}
 }

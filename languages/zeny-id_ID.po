@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Zeny for WooCommerce 1.0.0\n"
+"Project-Id-Version: Zeny for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://usezeny.com\n"
 "Last-Translator: Zeny\n"
 "Language-Team: Indonesian\n"
@@ -39,12 +39,6 @@ msgstr "Zeny"
 #: src/WooCommerce/AdminNotices.php:33
 msgid "Zeny:"
 msgstr "Zeny:"
-
-#. translators: %s: store currency code.
-#: src/WooCommerce/AdminNotices.php:52
-#, php-format
-msgid "The store currency is %s, but Zeny takes Indonesian rupiah (IDR) only, so Zeny is hidden at checkout. Set the currency under WooCommerce > Settings > General."
-msgstr "Mata uang toko adalah %s, sedangkan Zeny hanya menerima rupiah (IDR), jadi Zeny disembunyikan saat checkout. Atur mata uang di WooCommerce > Pengaturan > Umum."
 
 #: src/WooCommerce/AdminNotices.php:56
 msgid "There is no valid secret API key, so Zeny is hidden at checkout. Add the key under WooCommerce > Settings > Payments > Zeny."
@@ -102,10 +96,6 @@ msgstr "Tautan pembayaran Zeny %s sudah menerima pembayaran, jadi tidak dibatalk
 msgid "Zeny could not cancel payment link %s. It stops taking payments when it expires."
 msgstr "Zeny tidak dapat membatalkan tautan pembayaran %s. Tautan berhenti menerima pembayaran saat kedaluwarsa."
 
-#: src/WooCommerce/LinkCheckout.php:107
-msgid "Zeny takes payments in Indonesian rupiah (IDR) only."
-msgstr "Zeny hanya menerima pembayaran dalam rupiah (IDR)."
-
 #: src/WooCommerce/LinkCheckout.php:110
 msgid "This order is already being sent to Zeny. Wait a moment, then try again."
 msgstr "Pesanan ini sedang dikirim ke Zeny. Tunggu sebentar, lalu coba lagi."
@@ -127,16 +117,16 @@ msgid "Order #%1$s – %2$s"
 msgstr "Pesanan #%1$s – %2$s"
 
 #. translators: %s: reference to quote to support.
-#: src/WooCommerce/LinkCheckout.php:395
+#: src/WooCommerce/LinkCheckout.php:400
 #, php-format
 msgid "We could not start the Zeny payment. Please try again. If it keeps failing, contact us and quote reference %s."
 msgstr "Kami tidak dapat memulai pembayaran Zeny. Silakan coba lagi. Jika masih gagal, hubungi kami dan sebutkan referensi %s."
 
-#: src/WooCommerce/LinkCheckout.php:404
+#: src/WooCommerce/LinkCheckout.php:409
 msgid "Production"
 msgstr "Produksi"
 
-#: src/WooCommerce/LinkCheckout.php:404
+#: src/WooCommerce/LinkCheckout.php:409
 msgid "Sandbox"
 msgstr "Sandbox"
 
@@ -151,12 +141,6 @@ msgstr "Pembayaran Zeny %1$s masuk untuk pesanan ini, padahal pesanan sudah diba
 #, php-format
 msgid "Zeny payment %1$s received (%2$s)."
 msgstr "Pembayaran Zeny %1$s diterima (%2$s)."
-
-#. translators: %s: payment id.
-#: src/WooCommerce/OrderCompleter.php:161
-#, php-format
-msgid "Zeny payment %s does not match the order total in IDR."
-msgstr "Pembayaran Zeny %s tidak sama dengan total pesanan dalam IDR."
 
 #. translators: %s: payment id.
 #: src/WooCommerce/OrderCompleter.php:165
@@ -287,10 +271,6 @@ msgstr "Terima pembayaran dengan Zeny"
 msgid "Title"
 msgstr "Judul"
 
-#: src/WooCommerce/Settings.php:148
-msgid "The payment method name shoppers see at checkout."
-msgstr "Nama metode pembayaran yang dilihat pembeli saat checkout."
-
 #: src/WooCommerce/Settings.php:149
 msgid "QRIS, virtual account or e-wallet"
 msgstr "QRIS, virtual account, atau e-wallet"
@@ -330,10 +310,6 @@ msgstr "Masa berlaku tautan (menit)"
 #: src/WooCommerce/Settings.php:181
 msgid "Payment methods"
 msgstr "Metode pembayaran"
-
-#: src/WooCommerce/Settings.php:183
-msgid "Instrument codes to offer, separated by commas, such as QRIS, BCA, GOPAY. Leave empty to offer every method."
-msgstr "Kode instrumen yang ditawarkan, dipisahkan koma, misalnya QRIS, BCA, GOPAY. Kosongkan untuk menawarkan semua metode."
 
 #: src/WooCommerce/Settings.php:188
 msgid "Required payer details"
@@ -432,7 +408,7 @@ msgid "Zeny could not cancel the replaced payment link %1$s (%2$s). A payment th
 msgstr "Zeny tidak dapat membatalkan tautan pembayaran lama %1$s (%2$s). Pembayaran lewat tautan itu akan ditahan agar Anda periksa."
 
 #. translators: 1: error code, 2: request id.
-#: src/WooCommerce/LinkCheckout.php:390
+#: src/WooCommerce/LinkCheckout.php:391
 #, php-format
 msgid "Zeny request failed while starting the payment: %1$s (request %2$s)."
 msgstr "Permintaan ke Zeny gagal saat memulai pembayaran: %1$s (request %2$s)."
@@ -452,3 +428,33 @@ msgstr "Berapa lama pembeli dapat membayar, dari 15 menit hingga 7 hari (10080 m
 #, php-format
 msgid "Zeny payment %s was received for this order while it was in the trash. It was taken out of the trash."
 msgstr "Pembayaran Zeny %s diterima untuk pesanan ini saat pesanan ada di tempat sampah. Pesanan dikeluarkan dari tempat sampah."
+
+#. translators: %s: store currency code.
+#: src/WooCommerce/AdminNotices.php:52
+#, php-format
+msgid "The store currency is %s, but Zeny takes IDR, USD, MYR and SGD only, so Zeny is hidden at checkout. Set the currency under WooCommerce > Settings > General."
+msgstr "Mata uang toko adalah %s, sedangkan Zeny hanya menerima IDR, USD, MYR, dan SGD, jadi Zeny disembunyikan saat checkout. Atur mata uang di WooCommerce > Pengaturan > Umum."
+
+#: src/WooCommerce/LinkCheckout.php:107
+msgid "Zeny takes payments in IDR, USD, MYR and SGD only."
+msgstr "Zeny hanya menerima pembayaran dalam IDR, USD, MYR, dan SGD."
+
+#. translators: %s: order currency code.
+#: src/WooCommerce/LinkCheckout.php:395
+#, php-format
+msgid "An order in %s can only be paid by card. Check that cards are active for your business in the Zeny dashboard."
+msgstr "Pesanan dalam %s hanya bisa dibayar dengan kartu. Pastikan kartu sudah aktif untuk bisnis Anda di dasbor Zeny."
+
+#. translators: %s: payment id.
+#: src/WooCommerce/OrderCompleter.php:161
+#, php-format
+msgid "Zeny payment %s does not match the order total."
+msgstr "Pembayaran Zeny %s tidak sama dengan total pesanan."
+
+#: src/WooCommerce/Settings.php:148
+msgid "The payment method name shoppers see at checkout. A store in USD, MYR or SGD is paid by card only, so name the card here."
+msgstr "Nama metode pembayaran yang dilihat pembeli saat checkout. Toko dalam USD, MYR, atau SGD hanya dibayar dengan kartu, jadi sebutkan kartu di sini."
+
+#: src/WooCommerce/Settings.php:183
+msgid "Instrument codes to offer, separated by commas, such as QRIS, BCA, GOPAY. Leave empty to offer every method. Used for orders in IDR; an order in USD, MYR or SGD is paid by card."
+msgstr "Kode instrumen yang ditawarkan, dipisahkan koma, misalnya QRIS, BCA, GOPAY. Kosongkan untuk menawarkan semua metode. Berlaku untuk pesanan IDR; pesanan dalam USD, MYR, atau SGD dibayar dengan kartu."

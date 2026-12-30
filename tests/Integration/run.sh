@@ -14,15 +14,21 @@ if [ -n "$WC_VERSION" ]; then
 else
 	wp plugin install woocommerce --activate
 fi
-# HPOS can only be switched on before the first order exists.
-if [ "${ORDER_STORE:-posts}" = "hpos" ]; then
-	wp wc hpos enable
-fi
 ln -sfn /plugin wp-content/plugins/zeny-woocommerce
 # No mail server in the container; order emails are not under test.
 mkdir -p wp-content/mu-plugins
 echo "<?php add_filter( 'pre_wp_mail', '__return_false' );" > wp-content/mu-plugins/zeny-test-no-mail.php
+# WP-CLI 3 loads wp-admin to activate a plugin, where a fresh WooCommerce redirects to its
+# setup wizard and ends the command without an error.
+echo "<?php add_filter( 'woocommerce_prevent_automatic_wizard_redirect', '__return_true' );" > wp-content/mu-plugins/zeny-test-no-wizard.php
 wp plugin activate zeny-woocommerce
+# Switched before the first order exists, and only now: a fresh WooCommerce turns HPOS on
+# by itself the first time wp-admin loads, which WP-CLI 3 does for the activation above.
+if [ "${ORDER_STORE:-posts}" = "hpos" ]; then
+	wp wc hpos enable
+else
+	wp wc hpos disable
+fi
 wp option update woocommerce_currency IDR
 echo "WordPress $(wp core version), WooCommerce $(wp plugin get woocommerce --field=version), order store: ${ORDER_STORE:-posts}"
 

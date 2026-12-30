@@ -11,12 +11,17 @@ use InvalidArgumentException;
 
 /**
  * An amount with its currency, kept as a decimal string at two decimals
- * ("150000.00"), the scale the Zeny API uses for IDR. Never a float: a float
+ * ("150000.00"), the scale the Zeny API uses for every currency here. Never a float: a float
  * cannot hold every amount exactly, and the API refuses one it would round.
  */
 final class Money {
 
 	public const IDR = 'IDR';
+
+	/**
+	 * Currencies a payment link can be priced in. Any but IDR is paid by card only.
+	 */
+	public const CURRENCIES = array( self::IDR, 'USD', 'MYR', 'SGD' );
 
 	/**
 	 * Canonical decimal string, two decimals.
@@ -33,7 +38,7 @@ final class Money {
 	private $currency;
 
 	/**
-	 * Use Money::idr() or Money::fromApi().
+	 * Use Money::of(), Money::idr() or Money::fromApi().
 	 *
 	 * @param string $value    Canonical value.
 	 * @param string $currency Currency code.
@@ -41,6 +46,29 @@ final class Money {
 	private function __construct( string $value, string $currency ) {
 		$this->value    = $value;
 		$this->currency = $currency;
+	}
+
+	/**
+	 * Whether a payment link can be priced in the currency.
+	 *
+	 * @param string $currency Currency code.
+	 */
+	public static function supports( string $currency ): bool {
+		return in_array( $currency, self::CURRENCIES, true );
+	}
+
+	/**
+	 * An amount in a currency links can be priced in.
+	 *
+	 * @param string $decimal  Such as "42.99".
+	 * @param string $currency One of CURRENCIES.
+	 * @throws InvalidArgumentException When the currency is not supported or $decimal is not a plain non-negative decimal.
+	 */
+	public static function of( string $decimal, string $currency ): self {
+		if ( ! self::supports( $currency ) ) {
+			throw new InvalidArgumentException( 'A payment link cannot be priced in this currency.' );
+		}
+		return new self( self::canonical( $decimal ), $currency );
 	}
 
 	/**

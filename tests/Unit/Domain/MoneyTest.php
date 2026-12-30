@@ -63,6 +63,13 @@ final class MoneyTest extends TestCase {
 		$this->assertNull( Money::fromApi( array( 'value' => '1.00' ) ) );
 	}
 
+	public function test_only_currencies_links_can_be_priced_in_are_accepted(): void {
+		$this->assertSame( array( 'value' => '42.99', 'currency' => 'USD' ), Money::of( '42.99', 'USD' )->toArray() );
+		$this->assertFalse( Money::supports( 'EUR' ) );
+		$this->expectException( \InvalidArgumentException::class );
+		Money::of( '42.99', 'EUR' );
+	}
+
 	public function test_equality_needs_value_and_currency(): void {
 		$usd = Money::fromApi( array( 'value' => '85000.00', 'currency' => 'USD' ) );
 		$this->assertNotNull( $usd );

@@ -48,7 +48,7 @@ final class ZenyApiTest extends TestCase {
 		$this->assertSame( 'wc-abc-1-1', $request['headers']['Idempotency-Key'] );
 		$this->assertSame( 'application/json', $request['headers']['Content-Type'] );
 		$this->assertSame( 'application/json', $request['headers']['Accept'] );
-		$this->assertSame( 'zeny-woocommerce/1.0.0', $request['headers']['User-Agent'] );
+		$this->assertSame( 'zeny-woocommerce/1.1.0', $request['headers']['User-Agent'] );
 	}
 
 	public function test_live_key_uses_the_production_host(): void {
@@ -386,7 +386,7 @@ final class ZenyApiTest extends TestCase {
 		return new ZenyApi(
 			ApiKey::parse( $key ),
 			$this->transport,
-			'zeny-woocommerce/1.0.0',
+			'zeny-woocommerce/1.1.0',
 			$base_url,
 			function ( int $ms ): void {
 				$this->sleeps[] = $ms;

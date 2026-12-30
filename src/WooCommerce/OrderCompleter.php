@@ -141,10 +141,10 @@ final class OrderCompleter {
 	 * @param string       $mode    Mode the payment came from.
 	 */
 	private function problem( WC_Order $order, array $payment, string $mode ): ?string {
-		if ( Money::IDR !== $order->get_currency() ) {
+		if ( ! Money::supports( $order->get_currency() ) ) {
 			return PaymentCheck::AMOUNT_MISMATCH;
 		}
-		$total = Money::idr( (string) wc_format_decimal( $order->get_total(), 2 ) );
+		$total = Money::of( (string) wc_format_decimal( $order->get_total(), 2 ), $order->get_currency() );
 		return PaymentCheck::problem( $payment, $mode, $this->links->linkIds( $order ), $total, $this->keyMode );
 	}
 
@@ -158,7 +158,7 @@ final class OrderCompleter {
 		switch ( $problem ) {
 			case PaymentCheck::AMOUNT_MISMATCH:
 				/* translators: %s: payment id. */
-				$reason = __( 'Zeny payment %s does not match the order total in IDR.', 'zeny' );
+				$reason = __( 'Zeny payment %s does not match the order total.', 'zeny' );
 				break;
 			case PaymentCheck::MODE_MISMATCH:
 				/* translators: %s: payment id. */

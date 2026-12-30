@@ -103,8 +103,8 @@ final class LinkCheckout {
 	 * @throws CheckoutFailed When the shopper cannot be sent to Zeny.
 	 */
 	public function start( WC_Order $order ): string {
-		if ( Money::IDR !== $order->get_currency() ) {
-			throw new CheckoutFailed( __( 'Zeny takes payments in Indonesian rupiah (IDR) only.', 'zeny' ) );
+		if ( ! Money::supports( $order->get_currency() ) ) {
+			throw new CheckoutFailed( __( 'Zeny takes payments in IDR, USD, MYR and SGD only.', 'zeny' ) );
 		}
 		if ( ! $this->lock->acquire( $order->get_id() ) ) {
 			throw new CheckoutFailed( __( 'This order is already being sent to Zeny. Wait a moment, then try again.', 'zeny' ) );
@@ -335,13 +335,13 @@ final class LinkCheckout {
 	}
 
 	/**
-	 * The order total as IDR money.
+	 * The order total in the order's currency.
 	 *
 	 * @param WC_Order $order Order.
-	 * @throws InvalidArgumentException When the total is not a plain decimal.
+	 * @throws InvalidArgumentException When the total is not a plain decimal, or its currency is not supported.
 	 */
 	private static function total( WC_Order $order ): Money {
-		return Money::idr( (string) wc_format_decimal( $order->get_total(), 2 ) );
+		return Money::of( (string) wc_format_decimal( $order->get_total(), 2 ), $order->get_currency() );
 	}
 
 	/**
@@ -363,7 +363,8 @@ final class LinkCheckout {
 			$order->get_checkout_order_received_url(),
 			$order->get_checkout_payment_url(),
 			$this->settings->lifetimeMinutes(),
-			$this->settings->instruments(),
+			// Only cards charge another currency, and the API refuses a link naming none that can.
+			Money::IDR === $order->get_currency() ? $this->settings->instruments() : array(),
 			$this->settings->requiredPayerFields()
 		);
 	}
@@ -389,6 +390,10 @@ final class LinkCheckout {
 			/* translators: 1: error code, 2: request id. */
 			sprintf( __( 'Zeny request failed while starting the payment: %1$s (request %2$s).', 'zeny' ), $e->errorCode(), $reference )
 		);
+		if ( 'currency_not_supported' === $e->errorCode() ) {
+			/* translators: %s: order currency code. */
+			$order->add_order_note( sprintf( __( 'An order in %s can only be paid by card. Check that cards are active for your business in the Zeny dashboard.', 'zeny' ), $order->get_currency() ) );
+		}
 		$order->save();
 
 		/* translators: %s: reference to quote to support. */
